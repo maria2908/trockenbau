@@ -10,10 +10,23 @@ a { transition: color .2s ease, background-color .2s ease, transform .2s ease; }
 .nav-link:hover::after, .nav-link.is-active::after { right: 0; }
 .mobile-link { display: block; border-radius: .75rem; padding: .8rem 1rem; font-weight: 700; color: #071c3f; }
 .mobile-link:hover { background: #f6f7fa; }
-.hero-point { display: flex; align-items: center; gap: .75rem; padding-top: 1rem; }
-.hero-point > span { display: grid; height: 2.25rem; width: 2.25rem; place-items: center; border: 1px solid rgba(244,179,38,.8); border-radius: .75rem; color: #f4b326; }
+/* Keep the benefits readable and clear of the overlapping services section. */
+.hero-content { padding-bottom: 220px; }
+.hero-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,.2); }
+.hero-point { display: flex; align-items: flex-start; gap: .75rem; min-width: 0; }
+.hero-point > span { display: grid; flex: 0 0 2.25rem; height: 2.25rem; place-items: center; border: 1px solid rgba(244,179,38,.65); border-radius: .65rem; background: rgba(7,28,63,.35); color: #f4b326; }
+.hero-point > span svg { width: 1.2rem; height: 1.2rem; }
 .hero-point strong, .hero-point small { display: block; }
-.hero-point small { color: #cbd5e1; }
+.hero-point strong { font-size: .9rem; line-height: 1.4; color: #fff; }
+.hero-point small { margin-top: .2rem; font-size: .78rem; line-height: 1.5; color: #e2e8f0; }
+@media (max-width: 639px) {
+  .hero-benefits { grid-template-columns: 1fr; gap: 1rem; }
+  .hero-point { align-items: center; }
+  .hero-point strong { font-size: .95rem; }
+  .hero-point small { font-size: .85rem; }
+}
+@media (min-width: 640px) { .hero-content { padding-bottom: 190px; } }
+@media (min-width: 1024px) { .hero-content { padding-bottom: 120px; } }
 .section-kicker { margin-bottom: .45rem; font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .16em; color: #d89b14; }
 .section-title { font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.1; font-weight: 900; color: #071c3f; }
 .service-card { border: 1px solid #e6e8ee; border-radius: 1rem; padding: 1.5rem; text-align: center; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
