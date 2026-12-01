@@ -8,43 +8,55 @@ const currentYear = document.getElementById('current-year');
 
 if (currentYear) currentYear.textContent = new Date().getFullYear();
 
-const navigationLinks = [...document.querySelectorAll('.nav-link')];
+const navigationLinks = [...document.querySelectorAll('.nav-link, .mobile-link')];
+const currentPage = window.location.pathname.split('/').pop() || 'index.html';
 
 function setActiveNavigation(href) {
   navigationLinks.forEach((link) => {
-    link.classList.toggle('is-active', link.getAttribute('href') === href);
+    const active = link.getAttribute('href') === href;
+    link.classList.toggle('is-active', active);
+    if (active) link.setAttribute('aria-current', href.includes('#') ? 'location' : 'page');
+    else link.removeAttribute('aria-current');
   });
 }
 
-if (window.location.pathname.endsWith('/projekte.html') || window.location.pathname.endsWith('/projekte')) {
-  setActiveNavigation('projekte.html');
-} else {
-  const observedSections = navigationLinks
-    .map((link) => ({ link, section: document.querySelector(link.getAttribute('href')) }))
-    .filter(({ section }) => section);
+setActiveNavigation(currentPage);
 
-  const navigationObserver = new IntersectionObserver((entries) => {
-    const activeEntry = entries
-      .filter((entry) => entry.isIntersecting)
-      .sort((first, second) => second.intersectionRatio - first.intersectionRatio)[0];
+const observedSections = navigationLinks
+  .map((link) => ({ link, url: new URL(link.getAttribute('href'), window.location.href) }))
+  .filter(({ url }) => url.origin === window.location.origin
+    && (url.pathname.split('/').pop() || 'index.html') === currentPage && url.hash)
+  .map(({ link, url }) => ({ link, section: document.getElementById(url.hash.slice(1)) }))
+  .filter(({ section }) => section);
 
-    if (activeEntry) setActiveNavigation(`#${activeEntry.target.id}`);
-  }, {
-    rootMargin: '-30% 0px -55%',
-    threshold: [0, 0.25, 0.5, 0.75, 1]
-  });
+const navigationObserver = new IntersectionObserver((entries) => {
+  const activeEntry = entries.filter((entry) => entry.isIntersecting)
+    .sort((first, second) => second.intersectionRatio - first.intersectionRatio)[0];
+  if (activeEntry) {
+    const active = observedSections.find(({ section }) => section === activeEntry.target);
+    if (active) setActiveNavigation(active.link.getAttribute('href'));
+  }
+}, { rootMargin: '-30% 0px -55%', threshold: [0, 0.25, 0.5, 0.75, 1] });
 
-  observedSections.forEach(({ link, section }) => {
-    link.addEventListener('click', () => setActiveNavigation(link.getAttribute('href')));
-    navigationObserver.observe(section);
-  });
-}
+observedSections.forEach(({ link, section }) => {
+  link.addEventListener('click', () => setActiveNavigation(link.getAttribute('href')));
+  navigationObserver.observe(section);
+});
 
 menuButton?.addEventListener('click', () => {
   const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
   menuButton.setAttribute('aria-expanded', String(!isOpen));
   mobileMenu.classList.toggle('hidden');
   menuButton.setAttribute('aria-label', isOpen ? 'Menü öffnen' : 'Menü schließen');
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') {
+    mobileMenu.classList.add('hidden');
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'Menü öffnen');
+    menuButton.focus();
+  }
 });
 
 document.querySelectorAll('#mobile-menu a').forEach((link) => {
@@ -74,12 +86,14 @@ function initializeComparison(comparison) {
   const updateComparison = () => {
     const value = `${range.value}%`;
     after.style.width = value;
-    afterImage.style.width = `${comparison.clientWidth}px`;
+    if (comparison.clientWidth > 0) afterImage.style.width = `${comparison.clientWidth}px`;
+    range.setAttribute('aria-valuetext', `${range.value} Prozent Vorher-Bild`);
     comparison.style.setProperty('--position', value);
   };
 
   range.addEventListener('input', updateComparison);
   window.addEventListener('resize', updateComparison);
+  comparison.addEventListener('comparison:refresh', updateComparison);
   updateComparison();
 }
 
@@ -88,13 +102,17 @@ document.querySelectorAll('[data-comparison]').forEach(initializeComparison);
 document.querySelectorAll('[data-project-filter]').forEach((button) => {
   button.addEventListener('click', () => {
     const category = button.dataset.projectFilter;
-    document.querySelectorAll('[data-project-filter]').forEach((item) => item.classList.remove('is-active'));
-    button.classList.add('is-active');
+    document.querySelectorAll('[data-project-filter]').forEach((item) => {
+      const active = item === button;
+      item.classList.toggle('is-active', active);
+      item.setAttribute('aria-pressed', String(active));
+    });
     document.querySelectorAll('[data-project-category]').forEach((project) => {
       project.closest('.project-card')?.classList.toggle(
         'hidden',
         category !== 'alle' && project.dataset.projectCategory !== category
       );
+      project.dispatchEvent(new Event('comparison:refresh'));
     });
   });
 });
@@ -108,16 +126,22 @@ function reviewsPageWidth() {
   const card = reviewsList?.querySelector('.review-card');
   if (!card || !reviewsList) return 0;
   const gap = Number.parseFloat(window.getComputedStyle(reviewsList).gap) || 0;
-  return 2 * (card.getBoundingClientRect().width + gap);
+  return card.getBoundingClientRect().width + gap;
 }
 
 function createReviewDots() {
   if (!reviewsList || !reviewsPagination) return;
-  const pageCount = Math.ceil(reviewsList.querySelectorAll('.review-card').length / 2);
+  const pageCount = reviewsList.querySelectorAll('.review-card').length;
   reviewsPagination.innerHTML = '';
   Array.from({ length: pageCount }, (_, index) => {
-    const dot = document.createElement('span');
+    const dot = document.createElement('button');
+    dot.type = 'button';
     dot.className = `review-dot${index === 0 ? ' is-active' : ''}`;
+    dot.setAttribute('aria-label', `Bewertung ${index + 1} von ${pageCount}`);
+    dot.setAttribute('aria-controls', 'reviews-list');
+    dot.addEventListener('click', () => {
+      reviewsList.scrollTo({ left: index * reviewsPageWidth(), behavior: 'smooth' });
+    });
     reviewsPagination.append(dot);
   });
 }
@@ -129,13 +153,19 @@ function updateReviewsControls() {
   reviewsPrevious.disabled = isFirstPage;
   reviewsNext.disabled = isLastPage;
   const currentPage = Math.round(reviewsList.scrollLeft / reviewsPageWidth());
-  reviewsPagination?.querySelectorAll('.review-dot').forEach((dot, index) => dot.classList.toggle('is-active', index === currentPage));
+  reviewsPagination?.querySelectorAll('.review-dot').forEach((dot, index) => {
+    dot.classList.toggle('is-active', index === currentPage);
+    dot.setAttribute('aria-current', index === currentPage ? 'true' : 'false');
+  });
 }
 
 reviewsPrevious?.addEventListener('click', () => reviewsList.scrollBy({ left: -reviewsPageWidth(), behavior: 'smooth' }));
 reviewsNext?.addEventListener('click', () => reviewsList.scrollBy({ left: reviewsPageWidth(), behavior: 'smooth' }));
 reviewsList?.addEventListener('scroll', updateReviewsControls, { passive: true });
-window.addEventListener('resize', updateReviewsControls);
+window.addEventListener('resize', () => {
+  createReviewDots();
+  updateReviewsControls();
+});
 createReviewDots();
 updateReviewsControls();
 
@@ -162,7 +192,11 @@ function validateField(field) {
 
   field.classList.toggle('invalid', Boolean(message));
   field.setAttribute('aria-invalid', String(Boolean(message)));
-  if (error) error.textContent = message;
+  if (error) {
+    error.id = `${field.id}-error`;
+    error.textContent = message;
+    field.setAttribute('aria-describedby', error.id);
+  }
 
   return !message;
 }
@@ -178,7 +212,7 @@ form?.addEventListener('submit', async (event) => {
   event.preventDefault();
 
   const fields = [...form.querySelectorAll('input, select, textarea')];
-  const isValid = fields.every(validateField);
+  const isValid = fields.map(validateField).every(Boolean);
 
   if (!isValid) {
     formStatus.textContent = 'Bitte prüfen Sie die markierten Felder.';
