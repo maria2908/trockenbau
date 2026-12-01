@@ -20,7 +20,10 @@ if (window.location.pathname.endsWith('/projekte.html') || window.location.pathn
   setActiveNavigation('projekte.html');
 } else {
   const observedSections = navigationLinks
-    .map((link) => ({ link, section: document.querySelector(link.getAttribute('href')) }))
+    .map((link) => {
+      const href = link.getAttribute('href');
+      return { link, section: href?.startsWith('#') ? document.querySelector(href) : null };
+    })
     .filter(({ section }) => section);
 
   const navigationObserver = new IntersectionObserver((entries) => {
@@ -108,12 +111,12 @@ function reviewsPageWidth() {
   const card = reviewsList?.querySelector('.review-card');
   if (!card || !reviewsList) return 0;
   const gap = Number.parseFloat(window.getComputedStyle(reviewsList).gap) || 0;
-  return 2 * (card.getBoundingClientRect().width + gap);
+  return card.getBoundingClientRect().width + gap;
 }
 
 function createReviewDots() {
   if (!reviewsList || !reviewsPagination) return;
-  const pageCount = Math.ceil(reviewsList.querySelectorAll('.review-card').length / 2);
+  const pageCount = reviewsList.querySelectorAll('.review-card').length;
   reviewsPagination.innerHTML = '';
   Array.from({ length: pageCount }, (_, index) => {
     const dot = document.createElement('span');
