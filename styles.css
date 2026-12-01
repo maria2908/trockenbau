@@ -36,7 +36,7 @@ a { transition: color .2s ease, background-color .2s ease, transform .2s ease; }
 .comparison-after { position: absolute; inset: 0 auto 0 0; overflow: hidden; border-right: 3px solid #fff; }
 .comparison-after img { max-width: none; }
 .comparison input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; }
-.comparison::after { content: "↔"; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border-radius: 999px; background: #fff; color: #071c3f; font-weight: 900; box-shadow: 0 6px 20px rgba(0,0,0,.2); pointer-events: none; }
+.comparison::after { content: "↔"; position: absolute; left: clamp(1.25rem, var(--position, 50%), calc(100% - 1.25rem)); top: 50%; transform: translate(-50%,-50%); display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border-radius: 999px; background: #fff; color: #071c3f; font-weight: 900; box-shadow: 0 6px 20px rgba(0,0,0,.2); pointer-events: none; }
 .comparison .label { position: absolute; bottom: .75rem; z-index: 2; border-radius: .4rem; padding: .3rem .5rem; font-size: .65rem; font-weight: 900; text-transform: uppercase; color: #fff; background: rgba(0,0,0,.65); pointer-events: none; }
 .comparison .before { left: .75rem; }
 .comparison .after { right: .75rem; background: #f4b326; color: #071c3f; }
@@ -132,17 +132,87 @@ form select:invalid {
   .benefit { border-bottom: 1px solid rgba(255,255,255,.1); }
 }
 @media (max-width: 767px) {
-  .reviews-track { display: flex; gap: .75rem; overflow-x: auto; padding: .2rem .15rem 1rem; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .reviews-track { display: flex; gap: .75rem; overflow-x: auto; padding: .25rem 0 1rem; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
   .reviews-track::-webkit-scrollbar { display: none; }
-  .reviews-track .review-card { min-width: 0; flex: 0 0 calc((100% - .75rem) / 2); min-height: 285px; padding: 1rem; scroll-snap-align: start; }
+  .reviews-track .review-card { min-width: 0; flex: 0 0 100%; min-height: 300px; padding: 1.5rem; scroll-snap-align: start; scroll-snap-stop: always; }
   .reviews-track .review-featured { grid-column: auto; }
   .reviews-track .review-card .quote { font-size: 2.4rem; }
-  .reviews-track .review-card p { font-size: .82rem; line-height: 1.55; }
-  .reviews-track .review-featured p { font-size: .82rem; }
-  .reviews-track .review-card footer { gap: .45rem; padding-top: 1rem; font-size: .72rem; }
-  .reviews-track .review-card footer small { font-size: .65rem; }
+  .reviews-track .review-card p { font-size: 1rem; line-height: 1.65; }
+  .reviews-track .review-featured p { font-size: 1rem; }
+  .reviews-track .review-card footer { gap: .65rem; padding-top: 1.25rem; font-size: .85rem; }
+  .reviews-track .review-card footer small { font-size: .75rem; }
   .reviews-track .review-avatar { width: 1.85rem; height: 1.85rem; font-size: .62rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+/* Visible keyboard focus, including the transparent comparison input. */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #d89b14; outline-offset: 4px; }
+.comparison:focus-within { outline: 3px solid #071c3f; outline-offset: 3px; }
+.comparison:focus-within::after { box-shadow: 0 0 0 4px #f4b326; }
+#contact-form, #phone { scroll-margin-top: 110px; }
+.contact-link > span:last-child { min-width: 0; }
+.contact-link strong { overflow-wrap: anywhere; }
+@media (max-width: 639px) {
+  .hero-actions { flex-direction: column; }
+  .hero-points { grid-template-columns: 1fr; gap: .25rem; }
+  #start { min-height: 0; }
+  #start > .relative { padding-top: 8rem; padding-bottom: 3rem; }
+  #leistungen { margin-top: 0; }
+  .contact-note { border-radius: .75rem; align-items: flex-start; }
+}
+
+/* Compact regional panel with the established navy and gold palette. */
+.region-note { padding: 1.5rem 0 3rem; background: #f6f7fa; }
+.region-panel { display: grid; grid-template-columns: .95fr 1.15fr; overflow: hidden; border: 1px solid #e2e7ef; border-radius: 1.5rem; box-shadow: 0 12px 36px rgba(7,28,63,.045); }
+.region-intro { position: relative; padding: 2.25rem 2.5rem; background: #071c3f; color: #fff; }
+.region-pin { position: absolute; right: 2rem; top: 2rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: .85rem; background: rgba(244,179,38,.12); color: #f4b326; }
+.region-pin svg { width: 1.4rem; height: 1.4rem; }
+.region-eyebrow { padding-right: 3rem; color: #f4b326; font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.region-intro h2 { margin-top: .8rem; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 850; line-height: 1.15; letter-spacing: -.025em; }
+.region-description { max-width: 25rem; margin-top: 1rem; font-size: .95rem; line-height: 1.7; color: #d0d9e8; }
+.region-places { display: flex; flex-direction: column; justify-content: center; padding: 2.25rem 2.5rem; background: #fff; }
+.region-label { margin-bottom: 1rem; color: #64748b; font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.region-cities { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+.region-cities li { padding: .5rem .8rem; border: 1px solid #e5e9f0; border-radius: .6rem; background: #f8f9fc; color: #163252; font-size: .85rem; font-weight: 650; line-height: 1.4; }
+.region-surroundings { display: flex; align-items: center; gap: .55rem; margin-top: 1.2rem; color: #64748b; font-size: .8rem; line-height: 1.5; }
+.region-surroundings > span { flex: 0 0 auto; width: .35rem; height: .35rem; border-radius: 50%; background: #d89b14; }
+@media (max-width: 767px) {
+  .region-panel { grid-template-columns: 1fr; border-radius: 1.2rem; }
+  .region-intro, .region-places { padding: 1.75rem; }
+  .region-pin { top: 1.5rem; right: 1.5rem; width: 2.5rem; height: 2.5rem; }
+  .region-eyebrow { font-size: .65rem; }
+  .region-note { padding-bottom: 1.5rem; }
+}
+
+.region-surroundings { align-items: baseline; }
+.region-all-places { align-self: flex-start; display: inline-flex; gap: .6rem; margin-top: .9rem; color: #071c3f; font-size: .8rem; font-weight: 750; text-decoration: underline; text-underline-offset: 4px; }
+.seo-card .region-villages { margin-top: 1rem; font-size: .8rem; line-height: 1.6; color: #64748b; }
+
+/* Every page uses the homepage's fixed header. */
+.shared-page-main { padding-top: 108px; }
+main { scroll-margin-top: 108px; }
+.mobile-link.is-active { background: #f6f7fa; color: #071c3f; }
+
+/* The location directory stays on the homepage and can be expanded without JavaScript. */
+.region-directory { margin-top: .9rem; border: 1px solid #e2e7ef; border-radius: 1rem; background: #fff; overflow: hidden; }
+.region-directory summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.5rem; list-style: none; cursor: pointer; color: #071c3f; font-size: .85rem; font-weight: 750; }
+.region-directory summary::-webkit-details-marker { display: none; }
+.region-directory summary > span { color: #b37b04; font-size: 1.5rem; line-height: 1; }
+.region-directory[open] summary > span { transform: rotate(45deg); }
+.region-directory-content { padding: .25rem 1.5rem 1.5rem; }
+.region-directory-intro { font-size: .85rem; line-height: 1.75; color: #64748b; }
+.region-directory-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem 2rem; margin: 1.5rem 0; }
+.region-directory-group h3 { margin-bottom: .45rem; font-size: .95rem; font-weight: 800; color: #071c3f; }
+.region-directory-group p { font-size: .85rem; line-height: 1.9; color: #475569; }
+@media (max-width: 639px) { .region-directory-grid { grid-template-columns: 1fr; } .region-directory summary { padding-inline: 1.25rem; } .region-directory-content { padding-inline: 1.25rem; } }
+
+/* Always-visible invitation, independent of the expandable location directory. */
+.region-callout { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: 1rem; padding: 1.4rem 1.6rem; border: 1px solid #f0dbab; border-left: 4px solid #f4b326; border-radius: 1rem; background: #fffbf2; }
+.region-callout h3 { margin-bottom: .45rem; font-size: 1.15rem; line-height: 1.3; font-weight: 800; color: #071c3f; }
+.region-callout p { max-width: 44rem; font-size: .9rem; line-height: 1.7; color: #475569; }
+.region-callout strong { color: #173655; font-weight: 700; }
+.region-callout > a { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; flex-shrink: 0; padding: .85rem 1.1rem; border-radius: .7rem; background: #071c3f; color: #fff; font-size: .85rem; font-weight: 750; }
+.region-callout > a:hover { background: #173655; }
+@media (max-width: 767px) { .region-callout { align-items: flex-start; flex-direction: column; gap: 1rem; padding: 1.25rem; } }

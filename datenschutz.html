@@ -3,52 +3,92 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Datenschutzerklärung | Bauelemente & Innenausbau</title>
-  <meta name="description" content="Informationen zur Verarbeitung personenbezogener Daten auf dieser Website.">
-  <meta name="robots" content="noindex, nofollow">
+  <title>Datenschutz | Bauelemente &amp; Innenausbau Uka</title>
+  <meta name="description" content="Datenschutzhinweise für innenausbau-abensberg.de: Verantwortlicher, GitHub Pages, Kontaktanfragen und Ihre Rechte.">
+  <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#071c3f">
-  <link rel="icon" href="imgs/logo.webp" type="image/webp">
-  <link rel="stylesheet" href="tailwind.css?v=20261002">
-  <link rel="stylesheet" href="styles.css?v=20261002">
+  <link rel="icon" href="imgs/favicon.svg?v=20261119" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="tailwind.css?v=20261117-seo">
+  <link rel="stylesheet" href="styles.css?v=20261201-mobile">
+  <link rel="canonical" href="https://innenausbau-abensberg.de/datenschutz.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Bauelemente &amp; Innenausbau Uka">
+  <meta property="og:title" content="Datenschutz | Bauelemente &amp; Innenausbau Uka">
+  <meta property="og:description" content="Datenschutzhinweise für innenausbau-abensberg.de: Verantwortlicher, GitHub Pages, Kontaktanfragen und Ihre Rechte.">
+  <meta property="og:url" content="https://innenausbau-abensberg.de/datenschutz.html">
+  <meta property="og:image" content="https://innenausbau-abensberg.de/imgs/main/main.webp">
+  <meta property="og:image:alt" content="Innenausbau und Renovierungsarbeiten bei Bauelemente &amp; Innenausbau Uka">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Datenschutz | Bauelemente &amp; Innenausbau Uka">
+  <meta name="twitter:description" content="Datenschutzhinweise für innenausbau-abensberg.de: Verantwortlicher, GitHub Pages, Kontaktanfragen und Ihre Rechte.">
+  <meta name="twitter:image" content="https://innenausbau-abensberg.de/imgs/main/main.webp">
 </head>
 <body class="bg-brand-light text-slate-800 antialiased">
   <a href="#main-content" class="skip-link">Zum Inhalt springen</a>
 
-  <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
-    <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-      <a href="index.html" aria-label="Zur Startseite"><img class="w-52" src="imgs/logo.webp" width="416" height="277" alt="Bauelemente & Innenausbau"></a>
-      <a href="index.html" class="rounded-xl bg-brand-navy px-5 py-3 text-sm font-bold text-white transition hover:bg-slate-800">Zur Startseite</a>
+  <header id="site-header" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mt-3 flex h-16 items-center justify-between rounded-2xl bg-white/95 px-4 shadow-soft backdrop-blur md:px-6">
+        <a href="/#start" class="mt-4" aria-label="Startseite">
+            <img class="w-52" src="imgs/logo.webp" width="416" height="277" alt="Bauelemente & Innenausbau" decoding="async">
+        </a>
+
+        <nav class="hidden items-center gap-8 text-sm font-semibold text-brand-navy lg:flex" aria-label="Hauptnavigation">
+          <a class="nav-link" href="/#leistungen">Leistungen</a>
+          <a class="nav-link" href="/#einsatzgebiet">Einsatzgebiet</a>
+          <a class="nav-link" href="projekte.html">Projekte</a>
+          <a class="nav-link" href="/#bewertungen">Referenzen</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <a href="tel:+4917678587885" class="grid h-11 w-11 place-items-center rounded-xl bg-brand-navy text-white transition hover:bg-slate-800" aria-label="Arianit Uka anrufen">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.63a2 2 0 0 1-.45 2.11L8 9.73a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.29 1.73.5 2.63.62A2 2 0 0 1 22 16.92Z"/>
+            </svg>
+          </a>
+          <a href="/#kontakt" class="hidden rounded-xl bg-brand-navy px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-slate-800 sm:inline-flex">Anfrage stellen</a>
+          <button id="menu-button" class="grid h-11 w-11 place-items-center rounded-xl border border-slate-200 text-brand-navy lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen">
+            <svg id="menu-icon" viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-menu" class="mt-2 hidden rounded-2xl bg-white p-4 shadow-soft lg:hidden" aria-label="Mobile Navigation">
+        <a class="mobile-link" href="/#leistungen">Leistungen</a>
+        <a class="mobile-link" href="/#einsatzgebiet">Einsatzgebiet</a>
+        <a class="mobile-link" href="projekte.html">Projekte</a>
+        <a class="mobile-link" href="/#bewertungen">Referenzen</a>
+        <a class="mobile-link" href="/#kontakt">Anfrage stellen</a>
+      </nav>
     </div>
   </header>
 
-  <main id="main-content" class="py-14 sm:py-20">
+  <main id="main-content" class="shared-page-main py-14 sm:py-20">
     <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
       <p class="section-kicker">Rechtliches</p>
       <h1 class="section-title">Datenschutzerklärung</h1>
       <p class="mt-3 text-slate-600">Informationen gemäß Art. 13 Datenschutz-Grundverordnung (DSGVO).</p>
 
-      <div class="legal-alert mt-8" role="note">
-        <strong>Vor Veröffentlichung ergänzen:</strong> Die Angaben zum Verantwortlichen, Hosting-Anbieter und zu konkreten Löschfristen fehlen. Diese Seite bleibt deshalb auf <code>noindex</code>, bis alle gelb markierten Angaben geprüft und ersetzt wurden.
-      </div>
-
       <article class="legal-content mt-6">
         <h2>1. Verantwortlicher</h2>
         <p>
-          <span class="legal-placeholder">[Vollständiger Name oder Firmenname]</span><br>
-          <span class="legal-placeholder">[Straße und Hausnummer]</span><br>
-          <span class="legal-placeholder">[Postleitzahl und Ort]</span><br>
-          E-Mail: <span class="legal-placeholder">[E-Mail-Adresse]</span><br>
-          Telefon: <span class="legal-placeholder">[Telefonnummer]</span>
+          Bauelemente &amp; Innenausbau – Arianit Uka<br>
+          Kiefernweg 22 a<br>
+          93326 Abensberg, Deutschland<br>
+          E-Mail: <a href="mailto:niti.uka@outlook.de">niti.uka@outlook.de</a><br>
+          Telefon: <a href="tel:+4917678587885">0176 78 58 78 85</a>
         </p>
 
-        <h2>2. Hosting und Server-Protokolle</h2>
-        <p>Beim Aufruf der Website kann der Hosting-Anbieter technisch erforderliche Protokolldaten verarbeiten. Dazu können IP-Adresse, Datum und Uhrzeit des Abrufs, aufgerufene Datei, Referrer-URL, Browsertyp, Betriebssystem und übertragene Datenmenge gehören.</p>
-        <p>Die Verarbeitung dient der sicheren und stabilen Bereitstellung der Website. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse liegt im sicheren und fehlerfreien Betrieb des Internetauftritts.</p>
-        <p>Hosting-Anbieter: <span class="legal-placeholder">[Name, Anschrift und Datenschutzhinweis des Hosting-Anbieters ergänzen]</span><br>Löschfrist der Server-Protokolle: <span class="legal-placeholder">[Frist ergänzen]</span></p>
+        <h2>2. Hosting über GitHub Pages</h2>
+        <p>Die Website <a href="https://innenausbau-abensberg.de/">innenausbau-abensberg.de</a> wird über GitHub Pages bereitgestellt. Anbieter ist GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. GitHub nennt außerdem GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Niederlande, als europäische Kontaktadresse.</p>
+        <p>Beim Abruf werden technisch erforderliche Verbindungs- und Nutzungsdaten verarbeitet. GitHub weist ausdrücklich darauf hin, dass IP-Adressen von Besuchern von GitHub-Pages-Websites zu Sicherheitszwecken protokolliert und gespeichert werden. Die Bereitstellung dient dem sicheren und stabilen Betrieb unserer Website. Rechtsgrundlage für unsere Einbindung ist Art. 6 Abs. 1 lit. f DSGVO.</p>
+        <p>GitHub verarbeitet Daten auch in den USA und weiteren Ländern. Nach eigenen Angaben setzt GitHub für internationale Datenübermittlungen unter anderem Standardvertragsklauseln ein und nimmt am EU-US Data Privacy Framework teil. Einzelheiten finden Sie in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">Datenschutzerklärung von GitHub</a> und den <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" rel="noopener noreferrer">Hinweisen zur Datenerhebung bei GitHub Pages</a>.</p>
+        <p><strong>Speicherdauer:</strong> Die genannten öffentlichen GitHub-Hinweise nennen keine feste, speziell für GitHub-Pages-Besucherprotokolle geltende Tagesfrist. GitHub beschreibt die Aufbewahrung anhand des Verarbeitungszwecks und rechtlicher Erfordernisse, insbesondere Sicherheit und gesetzlicher Pflichten. Wir legen für diese durch GitHub verwalteten Protokolle keine eigene Löschfrist fest.</p>
 
         <h2>3. Kontaktformular</h2>
         <p>Wenn Sie das Kontaktformular verwenden, verarbeiten wir die von Ihnen eingegebenen Angaben. Pflichtfelder sind Name, E-Mail-Adresse, gewünschte Leistung, Nachricht und die Bestätigung, dass Sie diese Datenschutzerklärung zur Kenntnis genommen haben. Eine Telefonnummer können Sie freiwillig für einen Rückruf angeben.</p>
-        <p>Die Verarbeitung erfolgt zur Bearbeitung Ihrer Anfrage und zur Durchführung vorvertraglicher Maßnahmen auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO. Soweit eine Anfrage nicht zu einem Vertragsverhältnis führt, löschen wir die Daten, sobald sie für die Bearbeitung nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+        <p>Die Verarbeitung erfolgt zur Bearbeitung Ihrer Anfrage und zur Durchführung vorvertraglicher Maßnahmen auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO. Wir speichern Ihre Angaben und die zugehörige Korrespondenz so lange, wie dies zur Bearbeitung Ihrer Anfrage erforderlich ist. Anschließend werden die Daten gelöscht, sofern keine gesetzlichen Aufbewahrungspflichten oder sonstigen rechtlichen Gründe für eine weitere Speicherung bestehen. Weitere Angaben finden Sie unter „Speicherdauer“.</p>
 
         <h2>4. Versand über EmailJS</h2>
         <p>Für den Versand des Kontaktformulars ist EmailJS vorgesehen. Beim Absenden werden die Formularangaben an EmailJS Pte. Ltd. und den verbundenen E-Mail-Dienst übermittelt. EmailJS verarbeitet dabei nach eigenen Angaben unter anderem Anfrage- und Metadaten; IP-Adressen können vorübergehend zur Missbrauchs- und Betrugsbekämpfung protokolliert werden.</p>
@@ -63,10 +103,13 @@
         <p>Diese Website verwendet nach aktuellem Stand keine eigenen Analyse-, Marketing- oder Tracking-Dienste und setzt selbst keine nicht erforderlichen Cookies. Falls später zusätzliche Dienste ergänzt werden, muss diese Erklärung vor deren Einsatz aktualisiert werden.</p>
 
         <h2>7. Empfänger und Drittlandübermittlungen</h2>
-        <p>Empfänger personenbezogener Daten können der Hosting-Anbieter, EmailJS, der konfigurierte E-Mail-Anbieter und deren technische Unterauftragnehmer sein. Bei EmailJS und jsDelivr kann eine Verarbeitung außerhalb des Europäischen Wirtschaftsraums stattfinden. Für EmailJS werden nach Anbieterangaben Standardvertragsklauseln als Schutzmaßnahme eingesetzt.</p>
+        <p>Empfänger personenbezogener Daten können GitHub als Hosting-Anbieter, EmailJS, der konfigurierte E-Mail-Anbieter und deren technische Unterauftragnehmer sein. Bei GitHub, EmailJS und jsDelivr kann eine Verarbeitung außerhalb des Europäischen Wirtschaftsraums stattfinden. Die Angaben zu GitHub finden Sie im Abschnitt „Hosting über GitHub Pages“, die Angaben zu EmailJS und jsDelivr in den jeweiligen Abschnitten dieser Erklärung.</p>
 
         <h2>8. Speicherdauer</h2>
-        <p>Wir speichern personenbezogene Daten nur so lange, wie dies für den jeweiligen Zweck erforderlich ist oder gesetzliche Aufbewahrungspflichten bestehen. Konkrete Fristen für Anfragen und Vertragsunterlagen sind nach den tatsächlichen betrieblichen Abläufen zu ergänzen: <span class="legal-placeholder">[Lösch- und Aufbewahrungsfristen ergänzen]</span>.</p>
+        <p><strong>Kontaktanfragen:</strong> Wir speichern Ihre Angaben und die zugehörige Korrespondenz so lange, wie dies zur Bearbeitung Ihrer Anfrage erforderlich ist. Anschließend werden die Daten gelöscht, sofern keine gesetzlichen Aufbewahrungspflichten oder sonstigen rechtlichen Gründe für eine weitere Speicherung bestehen. Dies gilt für Anfragen über das Kontaktformular, per E-Mail und für gespeicherte Angaben aus telefonischen Anfragen.</p>
+        <p>Sie können unter <a href="mailto:niti.uka@outlook.de">niti.uka@outlook.de</a> die Löschung Ihrer personenbezogenen Daten verlangen. Wir prüfen Ihr Anliegen unter Berücksichtigung der gesetzlichen Voraussetzungen.</p>
+        <p><strong>Vertragsunterlagen und gesetzliche Pflichten:</strong> Kommt ein Auftrag zustande, werden die für seine Durchführung erforderlichen Daten für die Dauer der Vertragsabwicklung gespeichert. Unterlagen, die gesetzlichen Aufbewahrungspflichten unterliegen, werden für die jeweils vorgeschriebene Dauer auf Grundlage von Art. 6 Abs. 1 lit. c DSGVO aufbewahrt. Soweit Daten zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen erforderlich sind, speichern wir die dafür notwendigen Angaben auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO für die Dauer dieser Erforderlichkeit. Anschließend werden die Daten gelöscht, sofern kein anderer Aufbewahrungsgrund besteht.</p>
+        <p><strong>Technische Protokolldaten:</strong> Für die durch GitHub verarbeiteten Protokolldaten gelten die im Abschnitt „Hosting über GitHub Pages“ beschriebenen Aufbewahrungskriterien. Für technische Daten anderer eingebundener Dienste gelten deren jeweilige Speicherfristen.</p>
 
         <h2>9. Ihre Rechte</h2>
         <p>Sie haben im Rahmen der gesetzlichen Voraussetzungen insbesondere das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Soweit eine Verarbeitung auf einer Einwilligung beruht, können Sie diese mit Wirkung für die Zukunft widerrufen.</p>
@@ -75,7 +118,7 @@
         <p>Sie können sich bei einer Datenschutzaufsichtsbehörde beschweren. Für nicht öffentliche Stellen mit Sitz in Bayern ist regelmäßig das Bayerische Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach, zuständig. Informationen und das Beschwerdeformular finden Sie unter <a href="https://www.lda.bayern.de/de/beschwerde.html" rel="noopener noreferrer">lda.bayern.de</a>.</p>
 
         <h2>11. Aktualität</h2>
-        <p>Stand dieses Entwurfs: 2. Oktober 2026. Die Erklärung muss angepasst werden, wenn sich Hosting, Kontaktweg, eingebundene Dienste oder betriebliche Abläufe ändern.</p>
+        <p>Stand: 26. November 2026. Die Erklärung muss angepasst werden, wenn sich Hosting, Kontaktweg, eingebundene Dienste oder betriebliche Abläufe ändern.</p>
       </article>
     </div>
   </main>
@@ -83,9 +126,9 @@
   <footer class="bg-slate-950 py-10 text-slate-300">
     <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-sm sm:px-6 md:flex-row lg:px-8">
       <p>© <span id="current-year"></span> Bauelemente & Innenausbau</p>
-      <nav class="flex gap-5" aria-label="Rechtliche Navigation"><a href="impressum.html">Impressum</a><a class="font-bold text-white" href="datenschutz.html">Datenschutz</a><a href="index.html#kontakt">Kontakt</a></nav>
+      <nav class="flex gap-5" aria-label="Rechtliche Navigation"><a href="impressum.html">Impressum</a><a class="font-bold text-white" href="datenschutz.html">Datenschutz</a><a href="/#kontakt">Kontakt</a></nav>
     </div>
   </footer>
-  <script src="script.js?v=20261002" defer></script>
+  <script src="script.js?v=20261201-mobile" defer></script>
 </body>
 </html>
